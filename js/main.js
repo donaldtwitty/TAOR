@@ -4,6 +4,7 @@
  *   1. Mobile navigation toggle
  *   2. Join form: validation and delivery
  *   3. Footer year
+ *   4. Hero slideshow
  */
 (() => {
   'use strict';
@@ -152,7 +153,66 @@
     if (year) year.textContent = String(new Date().getFullYear());
   };
 
+  /* 4. Hero slideshow ------------------------------------------------------ */
+  // Cross-fades the hero photos every few seconds. Visitors can pause it, and it
+  // does not play on its own for anyone who has asked their device to reduce motion.
+  const SLIDE_INTERVAL_MS = 6000;
+
+  const initHeroCarousel = () => {
+    const root = document.querySelector('[data-carousel]');
+    const controls = document.querySelector('.hero__controls');
+    if (!root || !controls) return;
+
+    const slides = Array.from(root.querySelectorAll('.hero__slide'));
+    if (slides.length < 2) return;
+
+    const toggle = controls.querySelector('[data-carousel-toggle]');
+    const current = controls.querySelector('[data-carousel-current]');
+    controls.querySelector('[data-carousel-total]').textContent = String(slides.length);
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let index = 0;
+    let timer = null;
+    let playing = !reduceMotion;
+
+    const show = (next) => {
+      slides[index].classList.remove('is-active');
+      index = (next + slides.length) % slides.length;
+      slides[index].classList.add('is-active');
+      current.textContent = String(index + 1);
+    };
+
+    const stop = () => {
+      clearInterval(timer);
+      timer = null;
+    };
+
+    const start = () => {
+      stop();
+      if (playing && !document.hidden) timer = setInterval(() => show(index + 1), SLIDE_INTERVAL_MS);
+    };
+
+    const setPlaying = (value) => {
+      playing = value;
+      toggle.textContent = playing ? 'II' : '▶';
+      toggle.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow');
+      start();
+    };
+
+    // Moving by hand restarts the timer so the new photo gets its full time.
+    controls.querySelector('[data-carousel-prev]').addEventListener('click', () => { show(index - 1); start(); });
+    controls.querySelector('[data-carousel-next]').addEventListener('click', () => { show(index + 1); start(); });
+    toggle.addEventListener('click', () => setPlaying(!playing));
+
+    // Don't keep cycling in a background tab.
+    document.addEventListener('visibilitychange', start);
+
+    controls.hidden = false;
+    setPlaying(playing);
+  };
+
   initNav();
   initJoinForm();
   initYear();
+  initHeroCarousel();
 })();

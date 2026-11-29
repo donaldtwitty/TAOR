@@ -96,13 +96,60 @@
 
     <!-- ============ Hero ============ -->
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <picture class="hero__media">
-        <source type="image/webp" sizes="100vw"
-                srcset="assets/img/hero-768.webp 768w, assets/img/hero-1280.webp 1280w, assets/img/hero-1920.webp 1920w">
-        <img src="assets/img/hero-1280.jpg" sizes="100vw"
-             srcset="assets/img/hero-768.jpg 768w, assets/img/hero-1280.jpg 1280w, assets/img/hero-1920.jpg 1920w"
-             width="1920" height="1080" alt="" fetchpriority="high" decoding="async">
-      </picture>
+      <!-- Hero slideshow. Photos are decorative (alt=""), so screen readers skip them.
+           Without JavaScript only the first slide shows. To add a photo, copy a
+           <picture class="hero__slide"> block and point it at the new files. -->
+      <div class="hero__media" data-carousel>
+        <picture class="hero__slide is-active">
+          <source type="image/webp" sizes="100vw"
+                  srcset="assets/img/hero-768.webp 768w, assets/img/hero-1280.webp 1280w, assets/img/hero-1920.webp 1920w">
+          <img src="assets/img/hero-1280.jpg" sizes="100vw"
+               srcset="assets/img/hero-768.jpg 768w, assets/img/hero-1280.jpg 1280w, assets/img/hero-1920.jpg 1920w"
+               width="1920" height="1080" alt="" fetchpriority="high" decoding="async">
+        </picture>
+        <picture class="hero__slide">
+          <source type="image/webp" sizes="100vw"
+                  srcset="assets/img/hero-class-bands-768.webp 768w, assets/img/hero-class-bands-1280.webp 1280w, assets/img/hero-class-bands-1920.webp 1920w">
+          <img src="assets/img/hero-class-bands-1280.jpg" sizes="100vw"
+               srcset="assets/img/hero-class-bands-768.jpg 768w, assets/img/hero-class-bands-1280.jpg 1280w, assets/img/hero-class-bands-1920.jpg 1920w"
+               width="1920" height="1280" alt="" loading="lazy" decoding="async" style="object-position: 60% 35%">
+        </picture>
+        <picture class="hero__slide">
+          <source type="image/webp" sizes="100vw"
+                  srcset="assets/img/hero-crew-walk-768.webp 768w, assets/img/hero-crew-walk-1280.webp 1280w, assets/img/hero-crew-walk-1920.webp 1920w">
+          <img src="assets/img/hero-crew-walk-1280.jpg" sizes="100vw"
+               srcset="assets/img/hero-crew-walk-768.jpg 768w, assets/img/hero-crew-walk-1280.jpg 1280w, assets/img/hero-crew-walk-1920.jpg 1920w"
+               width="1920" height="1280" alt="" loading="lazy" decoding="async" style="object-position: 55% 40%">
+        </picture>
+        <picture class="hero__slide">
+          <source type="image/webp" sizes="100vw"
+                  srcset="assets/img/hero-coach-squat-768.webp 768w, assets/img/hero-coach-squat-1280.webp 1280w, assets/img/hero-coach-squat-1920.webp 1920w">
+          <img src="assets/img/hero-coach-squat-1280.jpg" sizes="100vw"
+               srcset="assets/img/hero-coach-squat-768.jpg 768w, assets/img/hero-coach-squat-1280.jpg 1280w, assets/img/hero-coach-squat-1920.jpg 1920w"
+               width="1920" height="1280" alt="" loading="lazy" decoding="async" style="object-position: 65% 50%">
+        </picture>
+        <picture class="hero__slide">
+          <source type="image/webp" sizes="100vw"
+                  srcset="assets/img/hero-crew-laugh-768.webp 768w, assets/img/hero-crew-laugh-1280.webp 1280w, assets/img/hero-crew-laugh-1920.webp 1920w">
+          <img src="assets/img/hero-crew-laugh-1280.jpg" sizes="100vw"
+               srcset="assets/img/hero-crew-laugh-768.jpg 768w, assets/img/hero-crew-laugh-1280.jpg 1280w, assets/img/hero-crew-laugh-1920.jpg 1920w"
+               width="1920" height="1280" alt="" loading="lazy" decoding="async" style="object-position: 60% 40%">
+        </picture>
+        <picture class="hero__slide">
+          <source type="image/webp" sizes="100vw"
+                  srcset="assets/img/hero-coach-form-768.webp 768w, assets/img/hero-coach-form-1280.webp 1280w, assets/img/hero-coach-form-1920.webp 1920w">
+          <img src="assets/img/hero-coach-form-1280.jpg" sizes="100vw"
+               srcset="assets/img/hero-coach-form-768.jpg 768w, assets/img/hero-coach-form-1280.jpg 1280w, assets/img/hero-coach-form-1920.jpg 1920w"
+               width="1920" height="1280" alt="" loading="lazy" decoding="async" style="object-position: 65% 50%">
+        </picture>
+        <picture class="hero__slide">
+          <source type="image/webp" sizes="100vw"
+                  srcset="assets/img/hero-thumbs-up-768.webp 768w, assets/img/hero-thumbs-up-1280.webp 1280w, assets/img/hero-thumbs-up-1920.webp 1920w">
+          <img src="assets/img/hero-thumbs-up-1280.jpg" sizes="100vw"
+               srcset="assets/img/hero-thumbs-up-768.jpg 768w, assets/img/hero-thumbs-up-1280.jpg 1280w, assets/img/hero-thumbs-up-1920.jpg 1920w"
+               width="1920" height="1280" alt="" loading="lazy" decoding="async" style="object-position: 62% 45%">
+        </picture>
+      </div>
       <div class="container hero__content">
         <p class="kicker kicker--accent">Killeen, Texas · Veteran-led ruck training</p>
         <h1 class="display hero__title" id="hero-title">Embrace the suck.</h1>
@@ -110,6 +157,13 @@
         <div class="btn-row">
           <a class="btn btn--primary" href="#join">Apply to join</a>
           <a class="btn btn--steel" href="#film">Watch the film</a>
+        </div>
+        <!-- Shown by js/main.js once the slideshow starts -->
+        <div class="hero__controls" hidden>
+          <button class="hero__ctrl" type="button" data-carousel-prev aria-label="Previous photo">&#8249;</button>
+          <button class="hero__ctrl" type="button" data-carousel-toggle aria-label="Pause slideshow">II</button>
+          <button class="hero__ctrl" type="button" data-carousel-next aria-label="Next photo">&#8250;</button>
+          <p class="hero__count" aria-hidden="true"><span data-carousel-current>1</span> / <span data-carousel-total>1</span></p>
         </div>
       </div>
     </section>

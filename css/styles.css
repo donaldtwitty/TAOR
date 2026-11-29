@@ -461,6 +461,55 @@ address {
   object-position: 80% center;
 }
 
+/* Slideshow: slides stack and cross-fade; only .is-active is visible */
+.hero__slide {
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.hero__slide.is-active { opacity: 1; }
+
+.hero__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+}
+
+.hero__controls[hidden] { display: none; }
+
+.hero__ctrl {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 2px solid var(--color-chalk);
+  background: rgb(5 5 5 / 0.55);
+  color: var(--color-chalk);
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.hero__ctrl:hover {
+  background: var(--color-chalk);
+  color: var(--color-bg);
+}
+
+.hero__ctrl:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.hero__count {
+  margin-left: var(--space-2);
+  color: var(--color-text-2);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
 .hero__media::after {
   content: "";
   position: absolute;
