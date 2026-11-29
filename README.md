@@ -24,7 +24,7 @@ Done after the 2026-11-28 meeting with Michael: class times (all by appointment)
 1. **Form delivery**: set `data-endpoint` on `#join-form` to a form backend that accepts a JSON POST. While it is empty, submitting opens the visitor's email app addressed to info@theartofrucking.com.
 2. **Ruck guide link**: commented out in the film section; the link on the current site is broken.
 3. **Captions**: add a `.vtt` captions file for the film and uncomment the `<track>` line.
-4. **Photos**: the hero is now a slideshow. The first slide (`hero-*`) is a frame from the promo video; the other six are from Michael's Drive photo shoot: `hero-class-bands` (TAOR), `hero-crew-walk` (TAOR-30), `hero-coach-squat` (TAOR-11), `hero-crew-laugh` (TAOR-31), `hero-coach-form` (TAOR-10), `hero-thumbs-up` (TAOR-29). To add a slide, make 768/1280/1920 JPG + WebP copies and copy a `<picture class="hero__slide">` block in `index.html`. `film-poster-*` is still a video frame.
+4. **Photos**: the hero is now a slideshow. The first slide (`hero-*`) is a frame from the promo video; the other five are from Michael's Drive photo shoot: `hero-class-bands` (TAOR), `hero-crew-walk` (TAOR-30), `hero-coach-squat` (TAOR-11), `hero-crew-laugh` (TAOR-31), `hero-thumbs-up` (TAOR-29). To add a slide, make 768/1280/1920 JPG + WebP copies and copy a `<picture class="hero__slide">` block in `index.html`. `film-poster-*` is still a video frame.
 5. **Domain**: canonical, Open Graph and JSON-LD URLs assume `https://www.theartofrucking.com/`.
 6. **info@ mailbox**: make sure info@theartofrucking.com actually receives mail before launch. The domain has no MX records yet.
 
