@@ -284,12 +284,52 @@
     });
   };
 
-  // The Creed fades in one clause at a time (timing is in the CSS).
+  // A yellow highlight reads through the Creed at reading pace, looping with a
+  // short pause while it is on screen. Words are wrapped in spans here so the
+  // HTML stays plain.
   const initCreedReveal = () => {
     const text = document.querySelector('.creed__text');
     if (!text || reduceMotion || !('IntersectionObserver' in window)) return;
-    document.documentElement.classList.add('creed-ready');
-    onFirstView(text, () => text.classList.add('is-visible'), 0.5);
+    const WORD_MS = 320; // roughly 190 words a minute, easy reading pace
+    const PAUSE_WORDS = 4; // blank beats between passes (about 1.3 s)
+
+    const walker = document.createTreeWalker(text, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach((node) => {
+      const fragment = document.createDocumentFragment();
+      node.textContent.split(/(\s+)/).forEach((part) => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { fragment.append(part); return; }
+        const word = document.createElement('span');
+        word.className = 'creed__word';
+        word.textContent = part;
+        fragment.append(word);
+      });
+      node.replaceWith(fragment);
+    });
+    const words = [...text.querySelectorAll('.creed__word')];
+
+    let timer = null;
+    const stop = () => {
+      clearInterval(timer);
+      timer = null;
+      words.forEach((word) => word.classList.remove('is-lit'));
+    };
+    const play = () => {
+      stop();
+      let i = 0;
+      timer = setInterval(() => {
+        if (i > 0 && i <= words.length) words[i - 1].classList.remove('is-lit');
+        if (i < words.length) words[i].classList.add('is-lit');
+        i = (i + 1) % (words.length + PAUSE_WORDS);
+      }, WORD_MS);
+    };
+
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && timer === null) play();
+      if (!entry.isIntersecting) stop();
+    }, { threshold: 0.6 }).observe(text);
   };
 
   /* 6. Today on the schedule board ------------------------------------------ */

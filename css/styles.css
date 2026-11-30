@@ -782,24 +782,10 @@ address {
 .creed__name { font-size: 2.125rem; }
 .creed__text { font-size: clamp(2.25rem, 4.8vw, 4.25rem); }
 
-/* The Creed appears one clause at a time once it scrolls into view. The lines
-   are only hidden after main.js adds .creed-ready, so without the script (or
-   with reduced motion) the full Creed always shows. */
-.creed__line { transition: opacity 0.6s ease, filter 0.6s ease; }
-
-.creed-ready .creed__line {
-  opacity: 0;
-  filter: blur(6px);
-}
-
-.creed-ready .creed__text.is-visible .creed__line {
-  opacity: 1;
-  filter: none;
-}
-
-.creed__text.is-visible .creed__line:nth-child(2) { transition-delay: 0.45s; }
-.creed__text.is-visible .creed__line:nth-child(3) { transition-delay: 0.9s; }
-.creed__text.is-visible .creed__line:nth-child(4) { transition-delay: 1.35s; }
+/* A yellow highlight reads through the Creed word by word on a loop (main.js
+   wraps each word in .creed__word). Words fade back to white after it passes. */
+.creed__word { transition: color 0.45s ease; }
+.creed__word.is-lit { color: var(--color-accent); transition-duration: 0.1s; }
 
 .pull-quote {
   padding-left: 1.25rem;
