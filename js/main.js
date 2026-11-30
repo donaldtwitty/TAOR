@@ -128,6 +128,14 @@
         return;
       }
 
+      // Web3Forms needs the access key in the body; the subject and sender name
+      // label the email that lands in info@. The visitor's "email" field becomes reply-to.
+      if (form.dataset.accessKey) {
+        data.access_key = form.dataset.accessKey;
+        data.subject = 'TAOR interview request';
+        data.from_name = 'The Art of Rucking website';
+      }
+
       submitButton.disabled = true;
       try {
         const response = await fetch(endpoint, {

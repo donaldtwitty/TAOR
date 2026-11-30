@@ -335,12 +335,14 @@
         </div>
 
         <!--
-          Form delivery: set data-endpoint to a form backend that accepts a JSON POST
-          (Formspree, Basin, or your own API). While it is empty, the script opens the
-          visitor's email app with the answers filled in, so the form still works.
+          Form delivery: submissions go to Web3Forms, which emails them to
+          info@theartofrucking.com. The access key is public by design (it only lets
+          this form send to that inbox). If data-endpoint is emptied, the script falls
+          back to opening the visitor's email app with the answers filled in.
         -->
         <form class="form" id="join-form" action="mailto:info@theartofrucking.com" method="post"
-              enctype="text/plain" data-endpoint="" novalidate>
+              enctype="text/plain" data-endpoint="https://api.web3forms.com/submit"
+              data-access-key="2e39628e-be59-423e-a7fc-10ef6653739a" novalidate>
           <h3 class="display form__title">Request your interview</h3>
 
           <div class="field">
