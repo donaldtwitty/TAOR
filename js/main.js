@@ -5,6 +5,8 @@
  *   2. Join form: validation and delivery
  *   3. Footer year
  *   4. Hero slideshow
+ *   5. Scroll effects: word band highlight, fact count-up, Creed reveal
+ *   6. "Today" tag on the schedule board
  */
 (() => {
   'use strict';
@@ -219,8 +221,96 @@
     setPlaying(playing);
   };
 
+  /* 5. Scroll effects ------------------------------------------------------- */
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Runs `onEnter` once, the first time `el` scrolls into view.
+  const onFirstView = (el, onEnter, threshold = 0.4) => {
+    if (!('IntersectionObserver' in window)) { onEnter(); return; }
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        observer.disconnect();
+        onEnter();
+      }
+    }, { threshold });
+    observer.observe(el);
+  };
+
+  // The word band scrolls by itself (CSS). While it is on screen, fill in the
+  // word that is crossing the middle of the viewport.
+  const initWordBand = () => {
+    const band = document.querySelector('.word-band');
+    if (!band || reduceMotion || !('IntersectionObserver' in window)) return;
+    const words = [...band.querySelectorAll('.word-band__track span')];
+    let frame = null;
+
+    const tick = () => {
+      const middle = window.innerWidth / 2;
+      words.forEach((word) => {
+        const box = word.getBoundingClientRect();
+        // Ignore the trailing padding so the highlight matches the letters.
+        const right = box.right - parseFloat(getComputedStyle(word).paddingRight);
+        word.classList.toggle('is-lit', box.left <= middle && right >= middle);
+      });
+      frame = requestAnimationFrame(tick);
+    };
+
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && frame === null) frame = requestAnimationFrame(tick);
+      if (!entry.isIntersecting && frame !== null) { cancelAnimationFrame(frame); frame = null; }
+    }).observe(band);
+  };
+
+  // $120, 5 and 6 count up from zero the first time the facts strip is seen.
+  // The real numbers are in the HTML, so nothing is lost without the script.
+  const initCountUp = () => {
+    const counters = document.querySelectorAll('[data-count]');
+    if (!counters.length || reduceMotion) return;
+    const DURATION_MS = 1200;
+
+    counters.forEach((counter) => {
+      const target = Number(counter.dataset.count);
+      counter.textContent = '0';
+      onFirstView(counter, () => {
+        const start = performance.now();
+        const step = (now) => {
+          const progress = Math.min((now - start) / DURATION_MS, 1);
+          const eased = 1 - (1 - progress) ** 3; // fast start, gentle finish
+          counter.textContent = String(Math.round(target * eased));
+          if (progress < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }, 0.6);
+    });
+  };
+
+  // The Creed fades in one clause at a time (timing is in the CSS).
+  const initCreedReveal = () => {
+    const text = document.querySelector('.creed__text');
+    if (!text || reduceMotion || !('IntersectionObserver' in window)) return;
+    document.documentElement.classList.add('creed-ready');
+    onFirstView(text, () => text.classList.add('is-visible'), 0.5);
+  };
+
+  /* 6. Today on the schedule board ------------------------------------------ */
+  // Days carry data-day in Date.getDay() numbering (0 = Sunday). Saturday has no
+  // box, so nothing is tagged then.
+  const initToday = () => {
+    const today = document.querySelector(`.board__day[data-day="${new Date().getDay()}"]`);
+    if (!today) return;
+    today.classList.add('is-today');
+    const tag = document.createElement('span');
+    tag.className = 'board__today';
+    tag.textContent = 'Today';
+    today.append(tag);
+  };
+
   initNav();
   initJoinForm();
   initYear();
   initHeroCarousel();
+  initWordBand();
+  initCountUp();
+  initCreedReveal();
+  initToday();
 })();
