@@ -862,6 +862,27 @@ address {
 
 .site-footer__legal { font-size: 0.9375rem; }
 
+/* Designer credit: small and quiet, under the copyright line */
+.site-footer__credit {
+  margin-top: calc(var(--space-4) * -1 + 0.25rem);
+  color: var(--color-text-3);
+  font-size: 0.8125rem;
+}
+
+.site-footer__credit a {
+  display: inline-block;
+  padding-block: 0.5rem;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.site-footer__credit a:hover,
+.site-footer__credit a:focus-visible {
+  color: var(--color-accent);
+}
+
 /* 6. Motion and print ------------------------------------------------------ */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
